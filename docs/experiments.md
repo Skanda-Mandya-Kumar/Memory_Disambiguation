@@ -1,0 +1,2 @@
+# Experiments
+Compare the four policies using identical traces and capacity/width. Record total cycles, retired operations, violations, load stall attempts and forwarded retired loads. A stall attempt is counted per blocked load per cycle, not as a global stall cycle. Forwarding counts loads with at least one forwarded byte. Retired memory operations per cycle is not full CPU IPC. Synthetic traces are not silicon measurements.
