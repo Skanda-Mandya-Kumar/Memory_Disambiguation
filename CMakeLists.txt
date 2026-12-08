@@ -6,3 +6,6 @@ add_executable(simulator cpp/main.cpp)
 add_executable(engine_test cpp/test.cpp)
 enable_testing()
 add_test(NAME engine COMMAND engine_test)
+
+add_executable(component_test cpp/component_test.cpp)
+add_test(NAME components COMMAND component_test)
