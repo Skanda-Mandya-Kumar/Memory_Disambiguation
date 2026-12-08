@@ -6,4 +6,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
-      - run: python3 python/test_engine.py
+      - run: python3 -m unittest discover -s python -v
+
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: iverilog -g2012 -s tb -o /tmp/fwd rtl/forward_byte.sv rtl/tb_forward_byte.sv && vvp /tmp/fwd
+      - run: iverilog -g2012 -s tb -o /tmp/viol rtl/violation_byte.sv rtl/tb_violation.sv && vvp /tmp/viol
